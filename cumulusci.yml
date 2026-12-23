@@ -9,6 +9,20 @@ project:
     source_format: sfdx
 
 tasks:
+    # Admins only on every package install. CumulusCI defaults to FULL (all profiles), so these cover its built-in
+    # install flows (install_prod, install_beta, qa_org...), which this file does not list.
+    install_managed:
+        options:
+            security_type: NONE
+
+    install_managed_beta:
+        options:
+            security_type: NONE
+
+    update_dependencies:
+        options:
+            security_type: NONE
+
     robot:
         options:
             suites: robot/TechRequest/tests
